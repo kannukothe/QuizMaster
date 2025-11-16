@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-full">
+        <!-- Header -->
+        <div class="quiz-header">
+            <div class="user-info">
+                <div class="icon-circle icon-small">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="user-name">Welcome, <span id="userName"></span>!</div>
+                    <div class="user-subtitle">Good luck on your quiz</div>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="timer-box" id="timerBox">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span id="timer">5:00</span>
+                </div>
+
+                <button class="btn btn-danger btn-small" onclick="handleLogout()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" x2="9" y1="12" y2="12"/>
+                    </svg>
+                    <span class="hide-mobile">Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-card">
+            <div class="progress-info">
+                <span>Question <span id="currentQ">1</span> of <span id="totalQ">10</span></span>
+                <span>Answered: <span id="answeredCount">0</span>/<span id="totalQuestions">10</span></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Question -->
+        <div class="question-card">
+            <div class="question-header">
+                <div class="question-badge">Question <span id="questionNumber">1</span></div>
+            </div>
+            <h2 id="questionText" class="question-text"></h2>
+
+            <div class="options-container" id="optionsContainer">
+                <!-- Options will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation-card">
+            <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m15 18-6-6 6-6"/>
+                </svg>
+                Previous
+            </button>
+
+            <div class="question-dots" id="questionDots">
+                <!-- Dots will be inserted here -->
+            </div>
+
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m9 18 6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="quiz.js"></script>
+</body>
+</html>

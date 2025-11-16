@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-full">
+        <!-- Header -->
+        <div class="admin-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="icon-circle icon-small">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect width="7" height="9" x="3" y="3" rx="1"/>
+                            <rect width="7" height="5" x="14" y="3" rx="1"/>
+                            <rect width="7" height="9" x="14" y="12" rx="1"/>
+                            <rect width="7" height="5" x="3" y="16" rx="1"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Admin Dashboard</h1>
+                        <p class="subtitle">Manage Quiz Questions</p>
+                    </div>
+                </div>
+                <button class="btn btn-danger" onclick="logout()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" x2="9" y1="12" y2="12"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid-admin">
+            <div class="stat-card-admin">
+                <div class="stat-label">Total Questions</div>
+                <div class="stat-value-admin" id="totalQuestions">0</div>
+            </div>
+            <div class="stat-card-admin">
+                <div class="stat-label">Quiz Duration</div>
+                <div class="stat-value-admin" id="quizDuration">5 Minutes</div>
+            </div>
+            <div class="stat-card-admin">
+                <div class="stat-label">Questions in Quiz</div>
+                <div class="stat-value-admin" id="questionsInQuiz">10</div>
+            </div>
+        </div>
+
+        <!-- Quiz Settings -->
+        <div class="card-admin">
+            <div class="card-header">
+                <h2>Quiz Settings</h2>
+                <button class="btn btn-outline-small" id="toggleSettings" onclick="toggleSettings()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    Show Settings
+                </button>
+            </div>
+
+            <div id="settingsForm" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numQuestions">Number of Questions in Quiz</label>
+                        <input type="number" id="numQuestions" min="1" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label for="quizTime">Quiz Duration (Minutes)</label>
+                        <input type="number" id="quizTime" min="1" class="input">
+                    </div>
+                </div>
+                <div class="button-group-left">
+                    <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                    <button class="btn btn-outline" onclick="toggleSettings()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Question Button -->
+        <div id="addQuestionBtn">
+            <button class="btn btn-primary" onclick="showAddForm()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M8 12h8"/>
+                    <path d="M12 8v8"/>
+                </svg>
+                Add New Question
+            </button>
+        </div>
+
+        <!-- Add/Edit Form -->
+        <div id="questionForm" class="card-admin" style="display: none;">
+            <div class="card-header">
+                <h2 id="formTitle">Add New Question</h2>
+                <button class="btn-icon" onclick="resetForm()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="addEditForm">
+                <div class="form-group">
+                    <label for="question">Question *</label>
+                    <input type="text" id="question" class="input" placeholder="Enter the question" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="optionA">Option A *</label>
+                        <input type="text" id="optionA" class="input" placeholder="Enter option A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionB">Option B *</label>
+                        <input type="text" id="optionB" class="input" placeholder="Enter option B" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="optionC">Option C *</label>
+                        <input type="text" id="optionC" class="input" placeholder="Enter option C" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="optionD">Option D *</label>
+                        <input type="text" id="optionD" class="input" placeholder="Enter option D" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="correctAnswer">Correct Answer *</label>
+                    <select id="correctAnswer" class="input" required>
+                        <option value="A">Option A</option>
+                        <option value="B">Option B</option>
+                        <option value="C">Option C</option>
+                        <option value="D">Option D</option>
+                    </select>
+                </div>
+
+                <div class="button-group-left">
+                    <button type="submit" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
+                        </svg>
+                        <span id="submitBtnText">Save Question</span>
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="resetForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Questions List -->
+        <div class="card-admin">
+            <h2>All Questions (<span id="questionCount">0</span>)</h2>
+            <div id="questionsList"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
